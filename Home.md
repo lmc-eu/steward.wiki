@@ -1,1 +1,1 @@
-Welcome to the steward wiki!
+* [Debugging Selenium tests with Steward & Xdebug](https://github.com/lmc-eu/steward/wiki/Debugging-Selenium-tests-with-Steward)

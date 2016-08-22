@@ -29,6 +29,8 @@ xdebug.remote_host=127.0.0.1
 xdebug.remote_port=9000
 ```
 
+See [Xdebug documentation](http://xdebug.org/docs/remote) for more information about remote debugging.
+
 Now your PHP environment should be ready to go.
 
 # Set up IDE & run Steward

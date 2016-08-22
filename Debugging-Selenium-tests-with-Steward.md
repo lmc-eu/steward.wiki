@@ -36,12 +36,14 @@ Now your PHP environment should be ready to go.
 ### 1. Start listening to incoming Xdebug connections in IDE
 You can do it either by the button in the "Run Configurations" panel or using the Run menu:
 
-[TODO screenshots]
+| ![Run Configurations panel](https://github.com/lmc-eu/steward/wiki/xdebug-start-panel.png) | ![Run menu](https://github.com/lmc-eu/steward/wiki/xdebug-start-menu.png) |
+|:-:|---|
 
 ### 2. Add breakpoints where you want
 This is where the test execution will be paused.
 
-[TODO screenshot]
+| ![Run Configurations panel](https://github.com/lmc-eu/steward/wiki/xdebug-add-breakpoint.png) |
+|:-:|
 
 ### 3. Run Steward 
 You just need to add the `--xdebug` option to the `run` command of Steward:
@@ -57,7 +59,9 @@ $ vendor/bin/steward run staging firefox --xdebug --pattern TitlePageTest.php
 ### 4. Debug!
 Once the test execution reaches your defined breakpoints, it will we paused and you can debug it - see content of the variables, step it line by line and so on.
 
-[TODO screenshot]
+| ![Run Configurations panel](https://github.com/lmc-eu/steward/wiki/xdebug-break.png) |
+|:-:|
+
 
 ## Different IDE
 The `--xdebug` option will work by default with PHPStorm, but if you use different IDE, you will need to specify custom Xdebug identifier (so called `idekey`) as a value of the `--xdebug` option, so that Xdebug connects to your IDE. Eg. for NetBeans the run command will looke like this:

@@ -1,1 +1,2 @@
 * [Debugging Selenium tests with Steward & Xdebug](https://github.com/lmc-eu/steward/wiki/Debugging-Selenium-tests-with-Steward)
+* [Set custom capabilities](https://github.com/lmc-eu/steward/wiki/Set-custom-capabilities)

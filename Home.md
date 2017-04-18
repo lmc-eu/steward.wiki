@@ -1,2 +1,3 @@
 * [Debugging Selenium tests with Steward & Xdebug](https://github.com/lmc-eu/steward/wiki/Debugging-Selenium-tests-with-Steward)
 * [Set custom capabilities](https://github.com/lmc-eu/steward/wiki/Set-custom-capabilities)
+* [Test dependencies](https://github.com/lmc-eu/steward/wiki/Test-dependencies) and how to pass data between two or more test-cases

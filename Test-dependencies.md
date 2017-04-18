@@ -7,12 +7,14 @@ However, there are certain scenarios in end-to-end tests, when dependency betwee
 
 If the dependency is just because of order of the tests and limited to on test-case class, you can use PHPUnit's [`@depends`](https://phpunit.de/manual/current/en/writing-tests-for-phpunit.html#writing-tests-for-phpunit.test-dependencies) annotation.
 
-If not, and you either need to *wait some time before tests* or the *dependency involves more then one test-case*, Steward provides a simple way how to define the dependency - you just define these two annotations for the test-case class:
+If not, and you either need to **wait some time before tests** or the **dependency involves more then one test-case**, Steward provides a simple way how to define the dependency - you just define these two annotations for the test-case class:
 - `@delayAfter` - contains fully qualified name of the test-case it depend on, like `Foo\Bar\MyTest`
 - `@delayMinutes` (float) - delay in minutes after which this test-case should be run after the test-case defined in `@delayAfter`; could be also `0` or floating value like `0.1` (= 6 seconds)
 
+### Example usage
+
 First test (to be run before the `SecondTest` test-case):
-```php 
+```php
 <?php
 
 namespace My;
@@ -42,6 +44,72 @@ class SecondTest extends \Lmc\Steward\Test\AbstractTestCase
     public function testSomething()
     {
     ...
+    }
+}
+```
+
+## Pass data between dependent test-cases
+You may also want to store some data in first test and use them in any depending test-case. For this purpose Steward contains component called **Legacy**.
+
+### Example usage
+```php
+<?php
+
+namespace My;
+
+use Lmc\Steward\Component\Legacy;
+
+class FirstTest extends \Lmc\Steward\Test\AbstractTestCase
+{
+    /** @var Legacy */
+    private $legacy;
+
+    /** @before */
+    public function init()
+    {
+        // initialize the Legacy component before the test
+        $this->legacy = new Legacy($this);
+    }
+
+    public function testSeedSomeData()
+    {
+        //  In real-world we could eg. create some fixture objects on our site etc.
+        $data = ['name' => 'Foo Bar', 'phone' => '123 456 789'];
+        ...
+
+        $this->legacy->saveWithName($data, 'identifier-of-the-data-seed');
+    }
+}
+```
+
+Now in the dependent test-case we can load the data like this:
+```php
+<?php
+
+namespace My;
+
+use Lmc\Steward\Component\Legacy;
+
+/**
+ * @delayAfter My\SeedDataTest
+ * @delayMinutes 1.5
+ */
+class SecondTest extends \Lmc\Steward\Test\AbstractTestCase
+{
+    /** @var array */
+    private $data;
+
+    /** @before */
+    public function init()
+    {
+        // Load the data created and stored by the previous test (note we must use the same identifier)
+        $this->data = (new Legacy($this))->loadWithName('identifier-of-the-data-seed');
+    }
+
+    public function testSomething()
+    {
+        // we can now access the data like: $this->data['name'];
+        ...
     }
 }
 ```

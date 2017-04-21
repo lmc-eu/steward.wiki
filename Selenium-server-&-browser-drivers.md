@@ -50,7 +50,7 @@ or
 
 > The path to the driver executable must be set by the webdriver.chrome.driver system property; for more information, see https://github.com/SeleniumHQ/selenium/wiki/ChromeDriver. The latest version can be downloaded from http://chromedriver.storage.googleapis.com/index.html
 
-# Option 2: Start Selenium server + browser inside Docker 🐳
+## Option 2: Start Selenium server + browser inside Docker 🐳
 If you don't want to install and run Selenium server and the browser locally, you can run both of them in a [Docker](https://www.docker.com/) container.
 
 The Selenium project provides many [prepared official containers](https://hub.docker.com/u/selenium/).

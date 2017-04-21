@@ -1,4 +1,4 @@
-To execute Selenium tests with Steward, Selenium server must be listening on some URL. This is by default `localhost:4444`.
+To execute Selenium tests with Steward, Selenium server must be started to listen on some port. This is by default `localhost:4444`. There are two main options how you can accomplish this:
 
 ## Option 1: Run Selenium server + browser driver locally 💻
 
@@ -61,8 +61,8 @@ For example to start a container with Selenium server and Firefox, simply run:
 $ docker run -p 4444:4444 -p 5900:5900  selenium/standalone-firefox-debug:2.53.1
 ```
 
-This will make Selenium listening on `localhost` port `4444` (so this is the same as when used locally). But because the browser is inside the Docker container, you won't see it when it is started by the Selenium server. To overcome the issue, note also port 5900 is exposed for VNC. So you just need to use your favorite remote desktop viewer. For example:
+This will make Selenium listening on `localhost` port `4444` (so this is the same as when used locally). But because the browser is inside the Docker container, you won't see it when it is started by the Selenium server. To overcome the issue, note also port 5900 is exposed for VNC. So you just need to use your favorite remote desktop VNC viewer. For example:
 
 ```sh
-$ vncviewer 127.0.0.1:5900 # if asked, password is 'secret'
+$ vncviewer 127.0.0.1:5900 # if asked enter password 'secret'
 ```

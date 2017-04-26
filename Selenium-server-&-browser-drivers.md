@@ -3,7 +3,7 @@ To execute Selenium tests with Steward, Selenium server must be started to liste
 ## Option 1: Run Selenium server + browser driver locally 💻
 
 ### 1. Install Selenium server
-Selenium standalone server is simply a jar file. To install (download) it. simply run in the root directory of your tests (e.g. `selenium-tests/`):
+Selenium standalone server is simply a jar file. To install (download) it, just run in the root directory of your tests (e.g. `selenium-tests/`):
 
 ```sh
 $ ./vendor/bin/steward install

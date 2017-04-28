@@ -22,75 +22,97 @@ $  ./vendor/bin/steward run staging microsoftedge --capability="version:'14.1439
 
 CLI options are most usable when you just need to pass a simple option or when the options differs each run (for example you could have separate test runs for Windows 10 and Windows 7 - so you just change the CLI option of each job on you continuous integration server).
 
-## Extend `CapabilitiesResolver` to change capabilities for specific browser
+## Implement custom capabilities resolver
 ℹ️ Available since Steward 2.2.
 
-If you need more complex logic (or when defining many command line options makes the `run` command definition to complicated) or when you need some global capabilities which don't differ between runs, you can extend `CapabilitiesResolver` class.
+If you need more complex logic (or when defining many command line options makes the `run` command definition to complicated) or when you need some global capabilities which don't differ between runs, you can implement `CustomCapabilitiesResolverInterface`.
 
-The `CapabilitiesResolver` has some prepared points of extension. Say you want to pass additional capability to all you Edge browser builds - you can just override `setupMicrosoftEdgeCapabilities()`  method of `CapabilitiesResolver` like this:
+First, configure Steward to use your adjusted capabilities resolver class using `steward.yml` configuration file:
+
+```yml
+# steward.yml
+capabilities_resolver: My\Steward\CustomCapabilitiesResolver
+```
+
+Now you may need to set-up Composer autoloader, so that Steward can find your class. Your composer.json file may look like this:
+```json
+...
+    "autoload": {
+        "psr-4": {
+          "My\\Steward\\": "src/",
+          "My\\Tests\\": "tests/"
+        }
+    }
+...
+```
+
+#### Example how to define capability for all cases
 
 ```php
 <?php
-// MyCapabilitiesResolver.php
+// src/CustomCapabilitiesResolver.php
 
-namespace My\Selenium;
+namespace My\Steward;
 
 use Facebook\WebDriver\Remote\DesiredCapabilities;
-use Lmc\Steward\Selenium\CapabilitiesResolver;
+use Lmc\Steward\ConfigProvider;
+use Lmc\Steward\Selenium\CustomCapabilitiesResolverInterface;
+use Lmc\Steward\Test\AbstractTestCase;
 
-class MyCapabilitiesResolver extends CapabilitiesResolver
+class CustomCapabilitiesResolver implements CustomCapabilitiesResolverInterface
 {
-    protected function setupMicrosoftEdgeCapabilities(DesiredCapabilities $capabilities)
+    public function __construct(ConfigProvider $config)
     {
-        $capabilities = parent::setupMicrosoftEdgeCapabilities($capabilities);
+    }
 
-        $capabilities->setCapability('pageLoadStrategy', 'eager');
+    public function resolveDesiredCapabilities(AbstractTestCase $test, DesiredCapabilities $capabilities)
+    {
+        $capabilities->setCapability('pageLoadStrategy', 'normal');
+    }
 
+    public function resolveRequiredCapabilities(AbstractTestCase $test, DesiredCapabilities $capabilities)
+    {
         return $capabilities;
     }
 }
 ```
-Note there are similar prepared method for all supported browsers. 
 
-Last step is to configure Steward to use your adjusted capabilities resolver class using `steward.yml` configuration file:
-
-```yml
-# steward.yml
-capabilities_resolver: My\Selenium\MyCapabilitiesResolver
-```
-
-## Extend `CapabilitiesResolver` to change capabilities for all runs
-ℹ️ Available since Steward 2.2.
-
-In case you want to define some capability not based on browser name, but simply for all cases, you can do this by overriding `setupCustomCapabilities()` method:
+#### Example how to define capability for tests run in specific browser:
 
 ```php
 <?php
-// MyCapabilitiesResolver.php
+// src/CustomCapabilitiesResolver.php
 
-namespace My\Selenium;
+namespace My\Steward;
 
 use Facebook\WebDriver\Remote\DesiredCapabilities;
-use Facebook\WebDriver\Remote\WebDriverCapabilityType;
-use Lmc\Steward\Selenium\CapabilitiesResolver;
+use Facebook\WebDriver\Remote\WebDriverBrowserType;
+use Lmc\Steward\ConfigProvider;
+use Lmc\Steward\Selenium\CustomCapabilitiesResolverInterface;
+use Lmc\Steward\Test\AbstractTestCase;
 
-class MyCapabilitiesResolver extends CapabilitiesResolver
+class CustomCapabilitiesResolver implements CustomCapabilitiesResolverInterface
 {
-    protected function setupCustomCapabilities(DesiredCapabilities $capabilities, $browser)
-    {
-        $capabilities = parent::setupCustomCapabilities($capabilities, $browser);
+    /** @var ConfigProvider */
+    private $config;
 
-        $capabilities->setCapability(WebDriverCapabilityType::ACCEPT_SSL_CERTS, false);
+    public function __construct(ConfigProvider $config)
+    {
+        $this->config = $config;
+    }
+
+    public function resolveDesiredCapabilities(AbstractTestCase $test, DesiredCapabilities $capabilities)
+    {
+        if ($this->config->browserName === WebDriverBrowserType::IE) {
+            $capabilities->setCapability('pageLoadStrategy', 'eager');
+        }
 
         return $capabilities;
     }
+
+    public function resolveRequiredCapabilities(AbstractTestCase $test, DesiredCapabilities $capabilities)
+    {
+        return $capabilities;
+    }
 }
-
-```
-
-Also don't forget to configure Steward to use your adjusted capabilities resolver class using `steward.yml` configuration file:
-
-```yml
-# steward.yml
-capabilities_resolver: My\Selenium\MyCapabilitiesResolver
 ```

@@ -5,7 +5,7 @@ However, there are certain scenarios in end-to-end tests, when dependency betwee
 - Your app sends an e-mail (eg. with password reset link) and you want to check this email on IMAP server to verify the reset link works as intended
 - Seeding test fixtures (base data) for your functional tests is time/resources consuming, so you eg. create one user on beginning of your test suite and reuse this user in all other tests requiring an user data.
 
-If the dependency is just because of order of the tests and limited to on test-case class, you can use PHPUnit's [`@depends`](https://phpunit.de/manual/current/en/writing-tests-for-phpunit.html#writing-tests-for-phpunit.test-dependencies) annotation.
+**If the dependency is just because of order of the tests** (one test must run before the other one) and **limited to one test-case class** (and you don't need to wait between the two dependent tests), you can use PHPUnit's [`@depends`](https://phpunit.de/manual/current/en/writing-tests-for-phpunit.html#writing-tests-for-phpunit.test-dependencies) annotation.
 
 If not, and you either need to **wait some time before tests** or the **dependency involves more then one test-case**, Steward provides a simple way how to define the dependency - you just define these two annotations for the test-case class:
 - `@delayAfter` - contains fully qualified name of the test-case it depend on, like `Foo\Bar\MyTest`

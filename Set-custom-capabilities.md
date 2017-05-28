@@ -34,6 +34,8 @@ First, configure Steward to use your adjusted capabilities resolver class using 
 capabilities_resolver: My\Steward\CustomCapabilitiesResolver
 ```
 
+_See [separate wiki page](https://github.com/lmc-eu/steward/wiki/Configuration-file) for more information about the steward.yml configuration file._
+
 Now you may need to set-up Composer autoloader, so that Steward can find your class. Your composer.json file may look like this:
 ```json
 ...

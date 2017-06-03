@@ -18,10 +18,11 @@ xdebug
 
 If you don't see xdebug there, make sure the extension is enabled in your php.ini (or xdebug.ini) - run `php --ini` to see where are these configuration files located.
 
-Next step is to set following configuration options:
+Next step is to set following configuration options in the php.ini file - add or uncomment (by removing leading semicolon) following values:
 
 ```
-zend_extension=/path/to/xdebug.so # this may already be present in the config file, you may just need to uncomment this line 
+[XDebug]
+zend_extension=/path/to/xdebug.so # this may already be present in the config file, you may just need to uncomment this line
 xdebug.remote_enable=1
 xdebug.remote_handler=dbgp
 xdebug.remote_mode=req

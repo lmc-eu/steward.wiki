@@ -5,13 +5,13 @@ However, there are certain scenarios in end-to-end tests, when dependency betwee
 - Your app sends an e-mail (eg. with password reset link) and you want to check this email on IMAP server to verify the reset link works as intended
 - Seeding test fixtures (base data) for your functional tests is time/resources consuming, so you eg. create one user on beginning of your test suite and reuse this user in all other tests requiring an user data.
 
-**If the dependency is just because of order of the test methods** (one test must run before the other one) and **limited to one test-case class** (and you don't need to wait between the two dependent tests), you can use PHPUnit's [`@depends`](https://phpunit.de/manual/current/en/writing-tests-for-phpunit.html#writing-tests-for-phpunit.test-dependencies) annotation.
+## Two types of dependencies
 
-If not, and you either need to **wait some time before tests** or the **dependency involves more then one test-case**, Steward provides a simple way how to define the dependency - you just define these two annotations for the test-case class:
-- `@delayAfter` - contains fully qualified name of the test-case it depend on, like `Foo\Bar\MyTest`
-- `@delayMinutes` (float) - delay in minutes after which this test-case should be run after the test-case defined in `@delayAfter`; could be also `0` or floating value like `0.1` (= 6 seconds)
+a) **The dependency is just because of order of the test methods** (one test must run before the other one) and **limited to one test-case class** (and you don't need to wait between the two dependent tests). In this case you can use PHPUnit's [`@depends`](https://phpunit.de/manual/current/en/writing-tests-for-phpunit.html#writing-tests-for-phpunit.test-dependencies) annotation - see [below](#a-dependency-within-one-one-test-case-class).
 
-### Example usage
+b) You either need to **wait some time before tests** or the **dependency involves more then one test-case**, Steward provides a simple way how to define the dependency - you just define `@delayAfter` and `@delayMinutes` annotations for the test-case class which is depending on some other class. See [below](#b-dependency-involving-more-then-one-test-case) for more information and example usage.
+
+## a) Dependency within one one test-case class
 
 First test (to be run before the `SecondTest` test-case):
 ```php
@@ -48,10 +48,26 @@ class SecondTest extends \Lmc\Steward\Test\AbstractTestCase
 }
 ```
 
-## Pass data between dependent test-cases
+
+## b) Dependency involving more then one test-case
+
+To enable this dependency, add these annotations to the test which is depending on other test:
+- `@delayAfter` - contains fully qualified name of the test-case it depend on, like `Foo\Bar\MyTest`
+- `@delayMinutes` (float) - delay in minutes after which this test-case should be run after the test-case defined in `@delayAfter`; could be also `0` or floating value like `0.1` (= 6 seconds)
+
+### Ignore dependencies
+
+During development/debugging, you may want to run just the test, which is depending on some other test. To force Steward to ignore dependencies between test-cases (defined using `@delayAfter` and `@delayMinutes` annotations), pass to the run command option `--ignore-delays` (or `-i`). 
+
+```sh
+# run DelayedExampleTest.php even if it is depending on some other tests
+$ steward run dev firefox --pattern DelayedExampleTest.php --ignore-delays
+```
+
+### Pass data between dependent test-cases
 You may also want to store some data in first test and use them in any depending test-case. For this purpose Steward contains component called **Legacy**.
 
-### Example usage
+#### Example usage
 ```php
 <?php
 

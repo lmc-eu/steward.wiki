@@ -11,7 +11,7 @@ a) **The dependency is just because of order of the test methods** (one test mus
 
 b) You either need to **wait some time before tests** or the **dependency involves more then one test-case**, Steward provides a simple way how to define the dependency - you just define `@delayAfter` and `@delayMinutes` annotations for the test-case class which is depending on some other class. See [below](#b-dependency-involving-more-then-one-test-case) for more information and example usage.
 
-## a) Dependency within one one test-case class
+## a) Dependency within one test-case class
 
 First test (to be run before the `SecondTest` test-case):
 ```php

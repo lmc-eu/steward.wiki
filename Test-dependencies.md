@@ -1,4 +1,4 @@
-Test dependencies is basically something you want to avoid - it for example violates the [FIRST](https://pragprog.com/magazines/2012-01/unit-tests-are-first) principle and also limit possibility of parallelization.
+Test dependencies is basically something you want to avoid - it for example violates the [FIRST](https://pragprog.com/magazines/2012-01/unit-tests-are-first) principle and also limits possibility of parallelization.
 
 However, there are certain scenarios in end-to-end tests, when dependency between two tests  (or two phases of one tests) may actually occur. For example:
 - You add some item into database, and it takes some time until it is indexed by your fulltext engine, so you can verify the newly added item could be found through the search

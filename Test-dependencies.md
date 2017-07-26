@@ -12,6 +12,50 @@ a) **The dependency is just because of order of the test methods** (one test mus
 b) You either need to **wait some time before tests** or the **dependency involves more then one test-case**, Steward provides a simple way how to define the dependency - you just define `@delayAfter` and `@delayMinutes` annotations for the test-case class which is depending on some other class. See [below](#b-dependency-involving-more-then-one-test-case) for more information and example usage.
 
 ## a) Dependency within one test-case class
+```php
+<?php
+
+namespace My;
+
+class MyTest extends \Lmc\Steward\Test\AbstractTestCase
+{
+    // method to be run before the other two which depends on it
+    public function testPrepareUser()
+    {
+        $user = new User();
+
+        return $user; // returned data will be passed to the depending test methods
+    }
+
+    /**
+     * This method will only be run if the method defined in @depends finishes successfully
+     *
+     * @depends testPrepareUser
+     * @param string $user
+     */
+    public function testDoSomethingWithUser(User $user)
+    {
+        ...
+    }
+
+    /**
+     * This is another method depending on the testPrepareUser() method
+     *
+     * @depends testPrepareUser
+     * @param string $user
+     */
+    public function testDoSomethingElseWithUser(User $user)
+    {
+        ...
+    }
+}
+```
+
+## b) Dependency involving more then one test-case
+
+To enable this dependency, add these annotations to the test which is depending on other test:
+- `@delayAfter` - contains fully qualified name of the test-case it depend on, like `Foo\Bar\MyTest`
+- `@delayMinutes` (float) - delay in minutes after which this test-case should be run after the test-case defined in `@delayAfter`; could be also `0` or floating value like `0.1` (= 6 seconds)
 
 First test (to be run before the `SecondTest` test-case):
 ```php
@@ -47,13 +91,6 @@ class SecondTest extends \Lmc\Steward\Test\AbstractTestCase
     }
 }
 ```
-
-
-## b) Dependency involving more then one test-case
-
-To enable this dependency, add these annotations to the test which is depending on other test:
-- `@delayAfter` - contains fully qualified name of the test-case it depend on, like `Foo\Bar\MyTest`
-- `@delayMinutes` (float) - delay in minutes after which this test-case should be run after the test-case defined in `@delayAfter`; could be also `0` or floating value like `0.1` (= 6 seconds)
 
 ### Ignore dependencies
 

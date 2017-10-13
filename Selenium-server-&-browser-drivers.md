@@ -29,6 +29,13 @@ To start the Selenium server listening for incoming connections simply run:
 $ java -jar ./vendor/bin/selenium-server-standalone-3.3.1.jar # the version may differ
 ```
 
+If you want to use Selenium with Firefox, make sure to disable the "pass through" mode:
+
+```sh
+$ java -jar ./vendor/bin/selenium-server-standalone-3.7.0.jar -enablePassThrough false
+```
+
+
 If the browser driver binary file is not found by the Selenium server, you will need to specify the path using parameters passed to the command like this:
 
 ```sh

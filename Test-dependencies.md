@@ -9,7 +9,7 @@ However, there are certain scenarios in end-to-end tests, when dependency betwee
 
 a) **The dependency is just because of order of the test methods** (one test must run before the other one) and **limited to one test-case class** (and you don't need to wait between the two dependent tests). In this case you can use PHPUnit's [`@depends`](https://phpunit.de/manual/current/en/writing-tests-for-phpunit.html#writing-tests-for-phpunit.test-dependencies) annotation - see [below](#a-dependency-within-one-one-test-case-class).
 
-b) You either need to **wait some time before tests** or the **dependency involves more then one test-case**, Steward provides a simple way how to define the dependency - you just define `@delayAfter` and `@delayMinutes` annotations for the test-case class which is depending on some other class. See [below](#b-dependency-involving-more-then-one-test-case) for more information and example usage.
+b) You either need to **wait some time before tests** or the **dependency involves more than one test-case**, Steward provides a simple way how to define the dependency - you just define `@delayAfter` and `@delayMinutes` annotations for the test-case class which is depending on some other class. See [below](#b-dependency-involving-more-than-one-test-case) for more information and example usage.
 
 ## a) Dependency within one test-case class
 ```php
@@ -51,7 +51,7 @@ class MyTest extends \Lmc\Steward\Test\AbstractTestCase
 }
 ```
 
-## b) Dependency involving more then one test-case
+## b) Dependency involving more than one test-case
 
 To enable this dependency, add these annotations to the test which is depending on other test:
 - `@delayAfter` - contains fully qualified name of the test-case it depend on, like `Foo\Bar\MyTest`

@@ -6,14 +6,14 @@ There are several ways to define which tests you want to run by Steward.
 Use `--pattern` option and specify whole file name:
 
 ```bash
-vendor/bin/steward run staging chrome -vvv --pattern ProductDetailTest.php
+vendor/bin/steward run staging chrome --pattern ProductDetailTest.php -vvv
 ```
 
 ## Run only one test method of one testcase class:
 Combine `--pattern` with `--filter` to run only one method of one file:
 
 ```bash
-vendor/bin/steward run staging chrome -vvv --pattern ProductDetailTest.php --filter shouldAddProductsToCart
+vendor/bin/steward run staging chrome --pattern ProductDetailTest.php --filter shouldAddProductsToCart -vvv
 ```
 
 ## Run group of tests
@@ -31,20 +31,20 @@ class LoginTest extends AbstractTestCase
 ```
 
 ```bash
-vendor/bin/steward run staging chrome -vvv --group login
+vendor/bin/steward run staging chrome --group login -vvv
 ```
 Multiple groups could be selected to be run:
 ```bash
-vendor/bin/steward run staging chrome -vvv --group login --group checkout
+vendor/bin/steward run staging chrome --group login --group checkout -vvv
 ```
 
 ## Exclude group of tests
 You can use `--exclude-group` option to exclude specific group of tests:
 ```bash
-vendor/bin/steward run staging chrome -vvv --exclude-group login
+vendor/bin/steward run staging chrome --exclude-group login -vvv
 ```
 
 Also note `--exclude-group` and `--group` options could be combined:
 ```bash
-vendor/bin/steward run staging chrome -vvv --group account --group checkout --exclude-group login
+vendor/bin/steward run staging chrome --group account --group checkout --exclude-group login -vvv
 ```

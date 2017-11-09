@@ -13,7 +13,7 @@ vendor/bin/steward run staging chrome -vvv --pattern ProductDetailTest.php
 Combine `--pattern` with `--filter` to run only one method of one file:
 
 ```bash
-vendor/bin/steward run staging chrome -vvv --pattern ProductDetailTest.php --filter shouldAddMultipleProductsToCart
+vendor/bin/steward run staging chrome -vvv --pattern ProductDetailTest.php --filter shouldAddProductsToCart
 ```
 
 ## Run group of tests

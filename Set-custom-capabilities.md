@@ -70,6 +70,8 @@ class CustomCapabilitiesResolver implements CustomCapabilitiesResolverInterface
     public function resolveDesiredCapabilities(AbstractTestCase $test, DesiredCapabilities $capabilities)
     {
         $capabilities->setCapability('pageLoadStrategy', 'normal');
+
+        return $capabilities;
     }
 
     public function resolveRequiredCapabilities(AbstractTestCase $test, DesiredCapabilities $capabilities)

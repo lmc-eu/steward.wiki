@@ -67,8 +67,7 @@ Once the test execution reaches your defined breakpoints, it will we paused and 
 
 
 ## Different IDE
-The `--xdebug` option will work by default with PHPStorm, but if you use different IDE, you will need to specify custom Xdebug identifier (so called `idekey`) as a value of the `--xdebug` option, so that Xdebug connects to your IDE. Eg. for NetBeans the run command will looke like this:
-
+The `--xdebug` option will work by default with PHPStorm, but if you use different IDE (like NetBeans), you will need to specify custom Xdebug identifier (so called "IDE key") as a value of the `--xdebug` option, so that Xdebug connects to your IDE. Eg. for NetBeans the run command will looke like this:
 
 ```sh
 $ vendor/bin/steward run staging firefox --xdebug=netbeans-xdebug

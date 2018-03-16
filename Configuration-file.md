@@ -11,6 +11,6 @@ Place `steward.yml` or `steward.yml.dist` file to your base directory, or use `-
 | `capabilities_resolver` | Custom capabilities resolver class (must implement `CapabilitiesResolverInterface`). This is useful when `--capability` CLI option (see [docs][1]) is not enough for you or you use the same capabilities each run - you can simply implement custom class to resolve capabilities based on any logic you want. See [wiki page][1] for more information. | `My\Steward\CustomCapabilitiesResolver` |
 | `tests_dir` | Path to directory with tests. Similar to `--tests-dir` CLI option (which could also be used to override the value from config file). | `./tests` |
 | `logs_dir` | Path to directory with tests. Similar to `--logs-dir` CLI option (which could also be used to override the value from config file). | `/tmp/logs` |
-| `fixtures_dir` | Path to directory with tests. Similar to `--fixtures-dir` CLI option (which could also be used to override the value from config file). | `/tmp/fixtures` |
+| `fixtures_dir` <br> ℹ️ Removed in Steward 3.0. | Path to directory with tests. Similar to `--fixtures-dir` CLI option (which could also be used to override the value from config file). | `/tmp/fixtures` |
 
 [1]: https://github.com/lmc-eu/steward/wiki/Set-custom-capabilities

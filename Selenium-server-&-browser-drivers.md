@@ -65,7 +65,7 @@ The Selenium project provides many [prepared official containers](https://hub.do
 For example to start a container with Selenium server and Firefox, simply run:
 
 ```sh
-$ docker run -p 4444:4444 -p 5900:5900  selenium/standalone-firefox-debug:2.53.1
+$ docker run -p 4444:4444 -p 5900:5900  selenium/standalone-firefox-debug:3.141.59-20210128
 ```
 
 This will make Selenium listening on `localhost` port `4444` (so this is the same as when used locally). But because the browser is inside the Docker container, you won't see it when it is started by the Selenium server. To overcome the issue, note also port 5900 is exposed for VNC. So you just need to use your favorite remote desktop VNC viewer. For example:

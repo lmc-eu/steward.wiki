@@ -18,10 +18,22 @@ xdebug
 
 If you don't see xdebug there, make sure the extension is enabled in your php.ini (or xdebug.ini) - run `php --ini` to see where are these configuration files located.
 
-Next step is to set following configuration options in the php.ini file - add or uncomment (by removing leading semicolon) following values:
+Next step is to set following configuration options in the php.ini file - add or uncomment (by removing leading semicolon) following values in `[xdebug]` section:
+
+**For Xdebug 3:**
 
 ```
-[XDebug]
+[xdebug]
+zend_extension=/path/to/xdebug.so # this may already be present in the config file, you may just need to uncomment this line
+xdebug.mode=debug
+xdebug.client_host=127.0.0.1
+xdebug.client_port=9003
+```
+
+**For Xdebug 2:**
+
+```
+[xdebug]
 zend_extension=/path/to/xdebug.so # this may already be present in the config file, you may just need to uncomment this line
 xdebug.remote_enable=1
 xdebug.remote_handler=dbgp
@@ -42,7 +54,9 @@ You can do it either by the button in the "Run Configurations" panel or using th
 | ![Run Configurations panel](https://github.com/lmc-eu/steward/wiki/xdebug-start-panel.png) | ![Run menu](https://github.com/lmc-eu/steward/wiki/xdebug-start-menu.png) |
 |:-:|---|
 
-### 2. Add breakpoints where you want
+By default IDEA / PHPStorm listens on port 9000 and 9003, so that is works with default settings of both Xdebug version 2 and 3. You can check or change the port in IDEA / PHPStorm Settings > Languages & Frameworks > PHP > Debug > Debug port.
+
+### 2. Add breakpoints where you need
 This is where the test execution will be paused.
 
 | ![Run Configurations panel](https://github.com/lmc-eu/steward/wiki/xdebug-add-breakpoint.png) |

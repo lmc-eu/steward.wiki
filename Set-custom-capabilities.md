@@ -73,11 +73,6 @@ class CustomCapabilitiesResolver implements CustomCapabilitiesResolverInterface
 
         return $capabilities;
     }
-
-    public function resolveRequiredCapabilities(AbstractTestCase $test, DesiredCapabilities $capabilities)
-    {
-        return $capabilities;
-    }
 }
 ```
 
@@ -111,11 +106,6 @@ class CustomCapabilitiesResolver implements CustomCapabilitiesResolverInterface
             $capabilities->setCapability('pageLoadStrategy', 'eager');
         }
 
-        return $capabilities;
-    }
-
-    public function resolveRequiredCapabilities(AbstractTestCase $test, DesiredCapabilities $capabilities)
-    {
         return $capabilities;
     }
 }
